@@ -1,7 +1,6 @@
 /**
  * Release notes for the About page. The source of truth is the app's
- * CHANGELOG.md; the static `/api/changelog` route bakes it into the build so
- * the notes always match the installed version and work offline.
+ * CHANGELOG.md; the static /api/changelog route bakes it into the build.
  */
 
 export type ChangelogRelease = {
@@ -15,9 +14,9 @@ export type ChangelogResponse = {
 };
 
 const CHANGELOG_URL = "/api/changelog";
-const REPO_URL = "https://github.com/cline/cline";
+const REPO_URL = "https://github.com/ahsanjazzcafe1-bit/cline";
 
-/** Desktop releases are tagged `desktop-vX.Y.Z` (see publish-desktop). */
+/** Desktop releases are tagged desktop-vX.Y.Z. */
 export function releaseUrl(version: string): string {
 	return `${REPO_URL}/releases/tag/desktop-v${version}`;
 }
@@ -26,7 +25,7 @@ export const CHANGELOG_URL_ON_GITHUB = `${REPO_URL}/blob/main/apps/examples/desk
 export const ISSUES_URL = `${REPO_URL}/issues/new/choose`;
 
 /**
- * Parses CHANGELOG.md: `## X.Y.Z` headings with `- ` bullets below. Wrapped or
+ * Parses CHANGELOG.md: ## X.Y.Z headings with - bullets below. Wrapped or
  * indented continuation lines are folded into the preceding bullet.
  */
 export function parseChangelog(markdown: string): ChangelogRelease[] {
