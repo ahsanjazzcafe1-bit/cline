@@ -169,7 +169,7 @@ remote Hub but leaves the CLI cached for a faster reconnect. The remote Hub
 imports the remote login-shell `PATH` (`--login-shell-path`), so
 user-installed Git, GitHub CLI, and MCP executables remain visible.
 
-Each service instance uses its own discovery record, so an existing Cline CLI/Hub on the
+Each service instance uses its own discovery record, so an existing compatible CLI/Hub on the
 same account is neither replaced nor stopped. Both Hub processes can coexist
 while the desktop is connected; this isolation keeps the desktop's remote Hub separate from the default CLI Hub.
 
