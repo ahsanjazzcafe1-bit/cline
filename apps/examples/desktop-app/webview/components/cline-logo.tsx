@@ -18,3 +18,6 @@ export function ClineLogo({ className }: { className?: string }) {
 		/>
 	);
 }
+
+// REX branded alias. Keep ClineLogo for existing imports.
+export const RexClineLogo = ClineLogo;
