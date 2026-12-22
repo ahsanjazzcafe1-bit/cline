@@ -18,7 +18,7 @@ const EVENT_COPY: Record<
 > = {
 	taskCompletion: {
 		label: "Task completed",
-		description: "When Cline finishes a task or turn.",
+		description: "When REX Cline finishes a task or turn.",
 	},
 	approvalNeeded: {
 		label: "Approval needed",
@@ -26,7 +26,7 @@ const EVENT_COPY: Record<
 	},
 	questionAsked: {
 		label: "Question asked",
-		description: "When Cline needs an answer before continuing.",
+		description: "When REX Cline needs an answer before continuing.",
 	},
 	sessionError: {
 		label: "Session error",
