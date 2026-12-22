@@ -157,7 +157,7 @@ there, which reuses a compatible healthy remote Hub or starts one bound to
 remote loopback. The desktop forwards it to a random local loopback port.
 Linux x64 and arm64 CLI copies are bundled by `bun run build:runtime`; 32-bit
 Raspberry Pi operating systems are not supported. A macOS desktop reaches
-macOS SSH hosts with its own signed universal Cline CLI; Windows and Linux
+macOS SSH hosts with its own signed universal agent CLI; Windows and Linux
 desktops need a locally built darwin CLI passed through
 `CLINE_REMOTE_HELPER_BINARY`. The remote CLI includes its own runtime (about
 115 MB per copy) and must not be UPX-compressed; Bun reads its embedded code
@@ -192,7 +192,7 @@ that its messages can be read back.
 
 The framework-neutral color, typography, radius, and navigation contract lives
 in the internal [`@cline/ui`](../../../sdk/packages/ui/README.md) workspace
-package. Other Cline web surfaces can take only its tokens or opt into the
+package. Other REX web surfaces can take only its tokens or opt into the
 Tailwind adapter and shared base styles without depending on the desktop
 runtime. See [`webview/styles/README.md`](./webview/styles/README.md) for the
 desktop integration notes.
@@ -232,23 +232,23 @@ so the runtime dependencies (`libwebkit2gtk-4.1-0`, `libgtk-3-0`,
 `libayatana-appindicator3-1`) resolve:
 
 ```bash
-sudo apt install ./Cline_<version>_amd64.deb     # Debian / Ubuntu (x86_64)
-sudo apt install ./Cline_<version>_arm64.deb     # Debian / Ubuntu (arm64)
-sudo dnf install ./Cline_<version>_x86_64.rpm    # Fedora / RHEL (x86_64)
-sudo dnf install ./Cline_<version>_aarch64.rpm   # Fedora / RHEL (arm64)
+sudo apt install ./REX_<version>_amd64.deb     # Debian / Ubuntu (x86_64)
+sudo apt install ./REX_<version>_arm64.deb     # Debian / Ubuntu (arm64)
+sudo dnf install ./REX_<version>_x86_64.rpm    # Fedora / RHEL (x86_64)
+sudo dnf install ./REX_<version>_aarch64.rpm   # Fedora / RHEL (arm64)
 ```
 
-The app installs as `/usr/bin/cline-app` with a `Cline` launcher entry; the
-bundled Cline CLI is `/usr/bin/cline-cli`, and the desktop backend bundle and
-SSH remote CLIs live in `/usr/lib/Cline/`. The tray icon needs a StatusNotifier host (KDE, XFCE, and
+The app installs as `/usr/bin/cline-app` with a `REX` launcher entry; the
+bundled agent CLI is `/usr/bin/cline-cli`, and the desktop backend bundle and
+SSH remote CLIs live in `/usr/lib/REX/`. The tray icon needs a StatusNotifier host (KDE, XFCE, and
 GNOME with the AppIndicator extension); without one the app still runs but the
 tray menu is unavailable, and closing the window quits the app instead of
 hiding it to the tray. There is no AppImage: linuxdeploy cannot process the
-Bun-compiled Cline CLI (`ldd` fails on it and `patchelf` corrupts it), so the
+Bun-compiled agent CLI (`ldd` fails on it and `patchelf` corrupts it), so the
 AppImage target is excluded from `tauri build` on Linux. A Linux desktop
 cannot use a Mac as an SSH remote host (see the changelog).
 
-There is also a beta channel ("Cline Beta", a separate app that installs
+There is also a beta channel ("REX Beta", a separate app that installs
 side by side with stable) cut from the `desktop-experimental` branch and
 served by the rolling `desktop-beta` release — the same never-delete rule
 applies to it. The experimental-branch process and beta release flow live in
@@ -294,7 +294,7 @@ bun run package:desktop:mac
 
 The first signing run pops a keychain dialog — enter your macOS login password and click **Always Allow**. Notarization uploads the app to Apple's automated malware scan (typically 2–10 minutes) and staples the ticket. Artifacts land in `dist/desktop/`; share the `.dmg`. The DMG name takes its version from `src-tauri/tauri.conf.json`, the zip name from `package.json` — bump both.
 
-Do not remove `src-tauri/entitlements.plist` or the `bundle.macOS.entitlements` reference in `tauri.conf.json`: notarization requires the hardened runtime, which breaks the Bun-compiled Cline CLI (`SharedArrayBuffer is not defined`, surfacing in-app as "desktop backend endpoint not ready") unless the JIT entitlements are present.
+Do not remove `src-tauri/entitlements.plist` or the `bundle.macOS.entitlements` reference in `tauri.conf.json`: notarization requires the hardened runtime, which breaks the Bun-compiled agent CLI (`SharedArrayBuffer is not defined`, surfacing in-app as "desktop backend endpoint not ready") unless the JIT entitlements are present.
 
 ## Runtime Overview
 
@@ -302,7 +302,7 @@ Startup flow:
 
 1. Tauri starts a persistent local desktop backend and keeps only native window/file-picker/open-path responsibilities.
    In a packaged app the backend is `bin/desktop-backend/index.js`, executed by
-   the bundled Cline CLI (`cline-cli run`); `bun run dev` runs `sidecar/index.ts`
+   the bundled agent CLI (`cline-cli run`); `bun run dev` runs `sidecar/index.ts`
    with Bun directly.
 2. The backend runs `cline-cli hub ensure`, which reuses a compatible healthy
    shared Hub on loopback or starts one (the Hub daemon is the same CLI
@@ -329,7 +329,7 @@ Desktop transport envelope:
 
 - [`src-tauri/src/main.rs`](./src-tauri/src/main.rs) - Tauri shell lifecycle, backend launch, and native-only commands
 - [`sidecar/index.ts`](./sidecar/index.ts) - persistent desktop backend entrypoint
-- [`sidecar/cli-runtime.ts`](./sidecar/cli-runtime.ts) - bundled Cline CLI runtime adoption and `hub ensure`
+- [`sidecar/cli-runtime.ts`](./sidecar/cli-runtime.ts) - bundled agent CLI runtime adoption and `hub ensure`
 - [`sidecar/chat-session.ts`](./sidecar/chat-session.ts) - shared-Hub chat session adapter
 - [`webview/lib/desktop-client.ts`](./webview/lib/desktop-client.ts) - typed desktop websocket client
 - [`webview/hooks/use-chat-session.ts`](./webview/hooks/use-chat-session.ts) - UI chat session state + backend subscriptions
