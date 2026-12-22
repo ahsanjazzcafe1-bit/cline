@@ -521,10 +521,10 @@ export function AccountView() {
 				</div>
 				<div>
 					<h3 className="text-lg font-semibold text-foreground">
-						Sign in to Cline
+						Sign in to REX Cline
 					</h3>
 					<p className="mt-2 text-sm text-muted-foreground">
-						Connect your Cline account to review credits, usage, billing, and
+						Connect your REX Cline account to review credits, usage, billing, and
 						organization details.
 					</p>
 				</div>
@@ -634,7 +634,7 @@ export function AccountView() {
 						: "The latest models from Anthropic, OpenAI, Google, and more with one account. Pay as you go, or subscribe with ClinePass."
 				}
 				meta={<InUseBadge section="Account" />}
-				title="Cline Account"
+				title="REX Cline Account"
 				actions={
 					user ? (
 						<button
