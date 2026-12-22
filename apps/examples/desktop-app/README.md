@@ -1,6 +1,6 @@
-# Desktop App Example
+# REX Desktop App
 
-Tauri desktop shell + desktop backend (`sidecar/`) + Next.js UI for running and inspecting Cline chat sessions. The packaged app bundles a self-contained Cline CLI binary that starts the shared Hub and runs the backend, so no Node or Bun install is needed.
+REX desktop app built with a Tauri shell, desktop backend (`sidecar/`) and Next.js UI. The app keeps the original coding agent features and workflow. The packaged app bundles a self-contained agent CLI binary that starts the shared Hub and runs the backend, so no Node or Bun install is needed.
 
 ## Dev Commands
 
@@ -13,7 +13,7 @@ From `apps/examples/desktop-app/`:
 - `bun run build:web` - build production web assets only (includes the shared UI build)
 - `bun run build` - build web assets and the desktop runtime
 - `bun run build:sidecar` - build the Bun sidecar bundle
-- `bun run build:runtime` - compile the bundled Cline CLI (host plus Linux SSH remote copies) and bundle the desktop backend into `src-tauri/bin/`
+- `bun run build:runtime` - compile the bundled agent CLI (host plus Linux SSH remote copies) and bundle the desktop backend into `src-tauri/bin/`
 - `bun run build:binary` - build desktop binary
 - `bun run package:desktop` - package the current OS desktop app into `dist/desktop/`
 - `bun run typecheck` - TypeScript check
@@ -140,18 +140,18 @@ the local machine.
 SSH config aliases are supported. Leave **Port** blank to use the alias's SSH
 configuration (including its configured port), or enter a port to override it.
 The desktop keeps its webview and native integration local; only the
-authenticated Cline Hub protocol is forwarded through SSH. Agent tools,
+authenticated Hub protocol is forwarded through SSH. Agent tools,
 workspace discovery, Git metadata, and session persistence therefore run on the
 SSH host, while approvals and live session events return to the desktop.
 
 The shared `@cline/core` `RemoteEnvironmentService` owns this feature; other
-clients can use the same service and `ClineCore` remote backend (see `sdk/DOC.md`).
+clients can use the same service and `agent core` remote backend (see `sdk/DOC.md`).
 Desktop owns the settings UI and packaged helper resource lookup.
 
 The service stores host metadata at
 `~/.cline/data/settings/remote-environments.json` with mode `0600`. It stores an
 identity-file path, never private-key contents. On first connect it uploads a
-content-addressed, branch-matched, self-contained Cline CLI binary under
+content-addressed, branch-matched, self-contained agent CLI binary under
 `~/.cline/remote/` and runs `cline hub ensure --json --discovery-path ...`
 there, which reuses a compatible healthy remote Hub or starts one bound to
 remote loopback. The desktop forwards it to a random local loopback port.
@@ -305,7 +305,7 @@ Startup flow:
    the bundled Cline CLI (`cline-cli run`); `bun run dev` runs `sidecar/index.ts`
    with Bun directly.
 2. The backend runs `cline-cli hub ensure`, which reuses a compatible healthy
-   shared Cline Hub on loopback or starts one (the Hub daemon is the same CLI
+   shared Hub on loopback or starts one (the Hub daemon is the same CLI
    binary). The backend then attaches to the Hub and exposes one websocket
    transport (`/transport`) for desktop commands, queries, and pushed events.
 3. The React app uses `lib/desktop-client.ts` and no longer imports `@tauri-apps/api/core` directly in feature code.
