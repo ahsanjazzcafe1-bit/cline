@@ -46,7 +46,7 @@ export function CloudOnboardingCard({
 		return (
 			<div className="rounded-xl border border-border bg-card/80 p-6 text-center shadow-sm backdrop-blur-sm">
 				<p className="text-sm font-medium text-foreground">
-					Could not reach Cline Cloud
+					Could not reach REX Cline Cloud
 				</p>
 				<p className="mt-1 text-sm text-muted-foreground">
 					Check your connection and try again.
@@ -82,9 +82,9 @@ export function CloudOnboardingCard({
 						</p>
 						<h2 className="mt-3 text-lg font-semibold text-foreground">
 							{isSignedOut
-								? "Run Cline in the cloud"
+								? "Run REX Cline in the cloud"
 								: isNoRepositories
-									? "Give Cline access to a repository"
+									? "Give REX Cline access to a repository"
 									: "Connect GitHub to get started"}
 						</h2>
 						<p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
@@ -102,9 +102,9 @@ export function CloudOnboardingCard({
 						<OnboardingStep
 							icon={<LogIn aria-hidden="true" className="size-4" />}
 							index={1}
-							title="Sign in with Cline"
+							title="Sign in with REX Cline"
 						>
-							Cloud sessions are part of your Cline account.
+							Cloud sessions are part of your REX Cline account.
 						</OnboardingStep>
 					) : (
 						<OnboardingStep
@@ -113,7 +113,7 @@ export function CloudOnboardingCard({
 							index={1}
 							title="Connect GitHub"
 						>
-							Link your GitHub account from the Cline dashboard.
+							Link your GitHub account from the REX Cline dashboard.
 						</OnboardingStep>
 					)}
 					<OnboardingStep
@@ -122,14 +122,14 @@ export function CloudOnboardingCard({
 						index={2}
 						title="Pick your repositories"
 					>
-						Choose which repositories the Cline GitHub App can access.
+						Choose which repositories the REX Cline GitHub App can access.
 					</OnboardingStep>
 					<OnboardingStep
 						icon={<GitBranch aria-hidden="true" className="size-4" />}
 						index={3}
 						title="Start a session"
 					>
-						Pick a repo and branch here, describe the task, and Cline gets to
+						Pick a repo and branch here, describe the task, and REX Cline gets to
 						work in the cloud.
 					</OnboardingStep>
 				</ol>
@@ -139,7 +139,7 @@ export function CloudOnboardingCard({
 						<>
 							<Button disabled={signingIn} onClick={onSignIn} size="sm">
 								<LogIn aria-hidden="true" className="size-3.5" />
-								{signingIn ? "Waiting for browser…" : "Sign in with Cline"}
+								{signingIn ? "Waiting for browser…" : "Sign in with REX Cline"}
 							</Button>
 							{signingIn && onCancelSignIn && (
 								<Button
