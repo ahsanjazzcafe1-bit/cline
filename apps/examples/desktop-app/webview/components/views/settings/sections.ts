@@ -34,7 +34,7 @@ export const PROVIDER_SECTIONS = [
 export type ProviderSection = (typeof PROVIDER_SECTIONS)[number];
 
 export const PROVIDER_SECTION_LABELS: Record<ProviderSection, string> = {
-	Account: "Cline Account",
+	Account: "REX Cline Account",
 	"Local Models": "Local",
 	Providers: "BYOK",
 };
